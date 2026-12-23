@@ -2,32 +2,8 @@
 
 declare(strict_types=1);
 
+use ConduitUI\Tests\Fixtures\TestResult;
 use ConduitUI\ValueObjects\Result;
-
-// Concrete implementation for testing
-readonly class TestResult extends Result
-{
-    public function toArray(): array
-    {
-        return [
-            'success' => $this->success,
-            'message' => $this->message,
-            'data' => $this->data,
-            'error' => $this->error?->getMessage(),
-            'metadata' => $this->metadata,
-        ];
-    }
-
-    public function toEvent(): array
-    {
-        return [
-            'type' => 'test.completed',
-            'success' => $this->success,
-            'message' => $this->message,
-            'metadata' => $this->metadata,
-        ];
-    }
-}
 
 describe('Result', function (): void {
     it('can be instantiated directly with all properties', function (): void {
