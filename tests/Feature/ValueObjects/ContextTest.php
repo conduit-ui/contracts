@@ -2,31 +2,9 @@
 
 declare(strict_types=1);
 
+use ConduitUI\Tests\Fixtures\TestContext;
 use ConduitUI\ValueObjects\Context;
 use ConduitUI\ValueObjects\ToolRole;
-
-// Concrete implementation for testing
-readonly class TestContext extends Context
-{
-    public function __construct(
-        public string $taskDescription,
-        public array $parameters = []
-    ) {}
-
-    public function role(): ToolRole
-    {
-        return ToolRole::ANALYSIS;
-    }
-
-    public function toArray(): array
-    {
-        return [
-            'role' => $this->role()->value,
-            'task_description' => $this->taskDescription,
-            'parameters' => $this->parameters,
-        ];
-    }
-}
 
 describe('Context', function (): void {
     it('can be instantiated as concrete implementation', function (): void {
